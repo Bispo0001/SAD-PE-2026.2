@@ -147,13 +147,12 @@ e frequência por curso, série e período.
 ## Observação sobre a numeração dos módulos
 
 A numeração final do projeto é **M1 Risco, M2 Priorização, M3 Intervenção e
-M4 Painel**. Alguns documentos ainda usam a numeração antiga, em que a
-Intervenção era o M2 e a Priorização era o M3:
+M4 Painel**. As quatro especificações desta pasta seguem essa numeração.
 
-- a especificação do M4 chama a Intervenção de M2 e a Priorização de M3;
-- a especificação do M2 cita o "AS-IS do M3", o "TO-BE do M3" e as
-  "intervenções do M2";
-- o Catálogo de Intervenções e os documentos E05 e E06 também usam a
-  numeração antiga, como registra a especificação do M3.
+Antes, as especificações do M2 e do M4 ainda usavam a numeração antiga, em que
+a Intervenção era o M2 e a Priorização era o M3. Essas referências foram
+corrigidas nos PDFs, sem outras alterações de conteúdo.
 
-Esses materiais devem ser atualizados antes da entrega final.
+Fora desta pasta, o Catálogo de Intervenções e os documentos E05 e E06 ainda
+usam a numeração antiga, como registra a especificação do M3. Esses materiais
+devem ser atualizados antes da entrega final.
