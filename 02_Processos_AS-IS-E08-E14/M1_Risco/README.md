@@ -1,155 +1,108 @@
+# M1 - Predição de Riscos
 
-# M1 - Identificação de Risco
-
-Este diretório reúne o artefato [`M1_Risco_AS-IS.pdf`](./M1_Risco_AS-IS.pdf),
-que representa o processo de identificação de risco estudantil no Campus
-Aracaju do IFS.
+Este diretório reúne o artefato AS-IS do módulo **M1 - Predição de Riscos**,
+responsável por representar o processo atual de identificação de estudantes
+com risco de retenção ou evasão após o lançamento parcial de notas e faltas.
 
 ## Documento principal
 
-- [`M1_Risco_AS-IS.pdf`](./M1_Risco_AS-IS.pdf) - diagrama BPMN relacionado
-  ao M1 - Identificação de Risco.
-
-## Observação sobre a nomenclatura
-
-Apesar do nome do arquivo indicar AS-IS, o conteúdo visual do PDF declara
-expressamente:
-
-- **IFS Campus Aracaju — M1: Identificação de Risco (TO-BE v2)**;
-- controles e melhorias associados à proposta TO-BE;
-- integração com o M2 - Intervenção e o M4 - Painel Analítico.
-
-Portanto, este README descreve o conteúdo confirmado no PDF, mas não trata o
-arquivo como um AS-IS institucionalmente fechado enquanto essa divergência de
-nome não for corrigida pela equipe responsável.
+- [`E05_M1_ Predição de Riscos_AS-IS.pdf`](./E05_M1_%20Predição%20de%20Riscos_AS-IS.pdf) -
+  representação BPMN AS-IS do processo de predição de riscos.
 
 ## Objetivo
 
-O processo proposto identifica estudantes em situação de risco acadêmico ou
-pedagógico, valida os dados disponíveis, cria ou atualiza casos no SAD-PE e
-encaminha o acompanhamento ao M2.
+O documento representa como o risco dos estudantes é identificado no estado
+atual, quais participantes estão envolvidos e quais são os principais pontos
+de espera e decisão. O fluxo tem como referência os dados disponíveis após os
+bimestres B1 e B2.
 
-O processo busca evitar classificação automática quando faltam dados,
-prevenir alertas duplicados e minimizar a exposição de informações sensíveis.
+O objetivo é apoiar o levantamento dos pontos de dor e das informações que
+ainda precisam ser incorporadas em uma solução automatizada ou padronizada.
+
+## Fluxo geral AS-IS
+
+1. O docente lança no sistema escolar as notas parciais e os registros de
+   faltas.
+2. O coordenador de curso baixa planilhas e relatórios de notas de forma
+   fragmentada.
+3. O coordenador cruza manualmente médias de disciplinas de exatas, faltas e
+   históricos de retenção.
+4. O processo aguarda a reunião bimestral ou a reunião de encerramento do ano.
+5. Na reunião, o coordenador decide se o caso deve ser encerrado ou encaminhado.
+6. Casos críticos são incluídos na pauta do Conselho de Classe para a etapa de
+   priorização correspondente ao M2.
 
 ## Participantes
 
-- Estudante e família;
-- Professor da disciplina;
-- Coordenação do curso;
-- Setor pedagógico;
-- Assistência estudantil;
-- TI e Registro Acadêmico;
-- SAD-PE;
-- M2 - Intervenção e Acompanhamento;
-- M4 - Painel Analítico.
+- Docente;
+- Coordenador de Curso;
+- Sistema Acadêmico;
+- Conselho de Classe, identificado no fluxo como M2.
 
-## Fluxo geral representado
+## Informações utilizadas
 
-1. O processo recebe dados acadêmicos, cadastrais e socioeconômicos.
-2. O SAD-PE valida a integridade e a consistência das informações.
-3. Os dados insuficientes geram uma pendência cadastral.
-4. Dados suficientes são usados para avaliar o perfil inicial de risco.
-5. O sistema verifica se o estudante já possui um caso ativo.
-6. Casos existentes recebem atualização de histórico, evitando alerta duplicado.
-7. Novos casos recebem um ID único e são segregados por perfil de acesso.
-8. O caso preventivo ou estruturado é enviado ao M2.
-9. Os resultados do acompanhamento podem alimentar o M4 para análise e
-   recalibração dos critérios.
+O processo atual utiliza, principalmente:
 
-## Entradas do processo
+- notas parciais;
+- registros de faltas;
+- planilhas e relatórios fragmentados;
+- médias de disciplinas de exatas;
+- históricos de retenção dos estudantes.
 
-- Registro de notas e frequências pelos docentes;
-- Solicitação presencial ou digital feita pelo estudante ou pela família;
-- Dados socioeconômicos e históricos do Registro Acadêmico;
-- Complementação cadastral;
-- Encerramento de matrículas;
-- Solicitação de conselho pela coordenação;
-- Dados recebidos da base SISTEC/SIGAA.
+## Decisões do fluxo
 
-## Tipos de saída
+Após o cruzamento manual das informações, o fluxo aguarda uma reunião
+bimestral ou do final do ano. A decisão registrada no processo é:
 
-### Pendência cadastral
+- **Não:** encerrar o fluxo;
+- **Sim:** encaminhar o caso crítico à pauta do Conselho de Classe.
 
-Ausência de dados não gera classificação automática de risco. O sistema registra
-uma pendência cadastral para posterior complementação.
+Não há uma regra formal ou uma saída automática apresentada no documento para
+identificar previamente quais estudantes devem ser considerados críticos.
 
-### Caso preventivo
+## Pontos de dor registrados
 
-O estudante recebe acolhimento preventivo e o M2 recebe um dossiê contendo o
-ID do caso e a demanda registrada.
+Principais lacunas e problemas evidenciados no modelo AS-IS:
 
-### Caso estruturado
+- Não há alerta automático a partir das notas e faltas lançadas.
+- Os relatórios são obtidos de forma fragmentada.
+- O cruzamento de médias, faltas e históricos de retenção é manual.
+- O fluxo aguarda a reunião bimestral ou o final do ano para avançar.
+- A decisão sobre encaminhar ou encerrar casos não é representada por critérios
+  formais no documento.
+- Não há evidência de tratamento integrado ou em tempo próximo ao lançamento
+  dos dados.
 
-O risco atingido gera um dossiê com indicadores, dados do caso e critérios
-utilizados pela avaliação do ROD.
+## Questões a validar
 
-### Caso espontâneo
+As seguintes informações exigem validação institucional:
 
-Uma demanda apresentada pelo estudante ou pela família é vinculada ao cadastro
-único e verifica-se a existência de caso ativo.
-
-### Atualização de caso ativo
-
-Quando o caso já existe, o histórico é atualizado sem criação de novo alerta
-ou novo identificador.
-
-## Papel dos professores
-
-Os docentes registram notas e frequências no sistema acadêmico. O processo
-prevê o envio de recomendações pedagógicas sem exposição de dados
-socioeconômicos ou rótulos de risco.
-
-Os professores podem receber alerta pedagógico da disciplina e registrar
-ciência. Alertas consolidados da turma são analisados pela coordenação.
-
-## Papel da coordenação
-
-A coordenação acompanha os alertas consolidados e pode solicitar acionamento
-do conselho no M2.
-
-## Governança e critérios
-
-O PDF relaciona os seguintes critérios ROD:
-
-- média anual mínima de 6,0;
-- frequência mínima de 75% para cursos integrados;
-- monitoramento de indicadores;
-- recalibração com validação e aprovação pelo M4.
-
-Os critérios não devem ser tratados como permanentes. O M4 pode analisar
-resultados, falsos positivos e eficácia das intervenções antes de propor novos
-pesos ou parâmetros.
-
-## Proteções de LGPD
-
-O diagrama registra as seguintes salvaguardas:
-
-- ausência de dados suficientes não gera uma classificação automática;
-- docentes recebem apenas orientações acionáveis;
-- dados socioeconômicos e rótulos não são exibidos aos docentes;
-- casos ativos recebem um ID único;
-- dados são segregados por perfil de acesso;
-- a atualização não duplica casos ou alertas;
-- menores devem ser protegidos conforme as regras do artigo 14 da LGPD.
-
-As regras finais de acesso, retenção e compartilhamento devem ser validadas
-pela área responsável e pelas políticas institucionais.
+- Quais dados efetivamente compõem o histórico de retenção utilizado.
+- Quais médias e disciplinas são consideradas no cruzamento.
+- Qual é o limiar formal para classificar um estudante como caso crítico.
+- Como faltas, notas e histórico devem ser combinados para gerar um nível de
+  risco.
+- Se a análise é realizada individualmente por turma, curso ou campus.
+- Qual é a frequência mínima para a atualização da predição.
+- Como o resultado pode ser registrado e distribuído antes das reuniões.
+- Quem valida os casos críticos antes do encaminhamento ao M2.
+- Como casos identificados fora das reuniões bimestrais devem ser tratados.
 
 ## Relação com outros módulos
 
-- **M1 - Identificação de Risco:** valida dados e identifica ou atualiza casos.
-- **M2 - Intervenção:** recebe o dossiê e assume a titularidade do caso.
-- **M4 - Painel Analítico:** monitora os resultados e pode aprovar a
-  recalibração dos critérios.
-- **TI e Registro Acadêmico:** fornecem dados históricos e cadastrais.
+- **M1 - Predição de Riscos:** identifica estudantes que apresentam risco a
+  partir de dados acadêmicos parciais.
+- **M2 - Priorização:** recebe os casos críticos e organiza a prioridade de
+  atendimento no processo seguinte.
+- **M3 - Intervenção:** utiliza os casos priorizados para definir e acompanhar
+  ações de apoio.
+- **M4 - Painel:** consolida o acompanhamento e apresenta os resultados finais.
 
-## Pontos a confirmar
+## Fonte do levantamento
 
-- nomenclatura correta do artefato: AS-IS ou TO-BE;
-- fonte oficial dos dados acadêmicos;
-- critérios completos utilizados no cálculo de risco;
-- responsáveis pela correção de pendências cadastrais;
-- regras de acesso por perfil;
-- processo formal de recalibração pelo M4;
-- integração definitiva entre os módulos M1, M2 e M4.
+O processo foi representado a partir do documento
+[`E05_M1_ Predição de Riscos_AS-IS.pdf`](./E05_M1_%20Predição%20de%20Riscos_AS-IS.pdf).
+
+Algumas regras e informações ainda não estão detalhadas no artefato, portanto
+este README não substitui a validação dos responsáveis institucionais nem a
+análise do fluxo original.
